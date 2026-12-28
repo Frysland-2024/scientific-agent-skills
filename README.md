@@ -1,32 +1,65 @@
 # Scientific Agent Skills
 
-Consolidated, model-agnostic Agent Skills for AI4Science workflows — covering literature and database retrieval, crystal structure & PXRD analysis, and deterministic scientific writing & visualization.
+Unified, self-contained repository of executable Agent Skills for materials science, crystallography, scientific literature/data retrieval, and academic writing & visualization.
 
-## Included Skills (3)
+## Included Skills
 
-| Skill | Version | Scope | Replaces / Consolidates |
-|---|---|---|---|
-| [`scientific-research-retrieval`](./scientific-research-retrieval/SKILL.md) | 1.0.0 | Multi-source academic literature search, bidirectional DOI/SI/Source Data tracing, legal OA acquisition, SHA-256 verification, Class A–D provenance grading, and 80+ public scientific databases | `scientific-discovery`, `paper-lookup`, `database-lookup`, `materials-investigation` |
-| [`materials-pxrd-analysis`](./materials-pxrd-analysis/SKILL.md) | 1.0.0 | Crystal structure validation/conversion (`pymatgen`), symmetry sensitivity, phase diagrams, Materials Project dry-run queries, Bragg/PXRD simulation, peak extraction, blind indexing, phase screening, and staged Le Bail / Rietveld fitting | `pxrd-analysis-skill`, `pymatgen` |
-| [`scientific-writing-visualization`](./scientific-writing-visualization/SKILL.md) | 1.0.2 | Deterministic local toolchain for academic prose linting (`Vale`, `LanguageCheck`, `rumdl`), publication plotting (`SciencePlots`, `cmcrameri`), diagram export (`Draw.io`, `Inkscape`, `VESTA`, `PlotNeuralNet`), PDF parsing, bibliography checking, and Pandoc/Typst/Quarto/LaTeX typesetting | Standalone multi-file skill (`SKILL.md` + `scripts/toolkit_cli.py` + `references/execution.md` + `examples/minimal_example.py`) |
+| Skill Directory | Scope | Included Assets |
+|---|---|---|
+| [`scientific-research-retrieval/`](./scientific-research-retrieval/) | Multi-source scientific literature, preprint, citation, open-access full text, crystal structure (CIF), experimental dataset, and public database API retrieval with reproducible provenance (18 scholarly APIs, 15 materials/discovery adapters, 80 documented databases). | `SKILL.md`, `references/`, `scripts/`, `tests/` |
+| [`materials-pxrd-analysis/`](./materials-pxrd-analysis/) | Crystal structure analysis, `pymatgen` computation, and powder X-ray diffraction (PXRD) workflow: Bragg simulation, peak extraction, blind indexing (TREOR90/GSAS-II), multi-phase screening, and staged Le Bail / Rietveld refinement (GSAS-II/FullProf). | `SKILL.md`, `references/`, `scripts/`, `examples/`, `tests/`, `pytest.ini` |
+| [`scientific-writing-visualization/`](./scientific-writing-visualization/) | Deterministic local toolkit for academic prose linting (Vale, LanguageCheck, rumdl), LaTeX/Typst/Quarto/Pandoc typesetting, `.bib` citation verification, PDF literature parsing, and publication-grade plotting/diagramming. | `SKILL.md`, `README.md`, `references/`, `scripts/`, `examples/` |
 
-## Companion Repositories
-
-Executable CLI suites and test harnesses for the retrieval and PXRD modules are maintained in their dedicated repositories:
-- [Frysland-2024/scientific-discovery-skill](https://github.com/Frysland-2024/scientific-discovery-skill)
-- [Frysland-2024/pxrd-analysis-skill](https://github.com/Frysland-2024/pxrd-analysis-skill)
-
-## Local Deployment Layout (Reference)
+## Repository Layout
 
 ```text
-E:\Environments\
-├── projects\ai4science-xrd\.venv\     # Managed Python 3.11 environment
-├── tools\scientific_toolkit\          # Local deterministic binaries & TOOL_REGISTRY.json
-└── agent_skills\                      # Local skill directories & executable scripts
+scientific-agent-skills/
+├── scientific-research-retrieval/
+│   ├── SKILL.md
+│   ├── references/
+│   ├── scripts/
+│   └── tests/
+├── materials-pxrd-analysis/
+│   ├── SKILL.md
+│   ├── pytest.ini
+│   ├── references/
+│   ├── scripts/
+│   ├── examples/
+│   └── tests/
+├── scientific-writing-visualization/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── references/
+│   ├── scripts/
+│   └── examples/
+├── LICENSE
+└── README.md
 ```
 
-Override defaults on another machine with `AI4SCIENCE_TOOLKIT_ROOT` and `AI4SCIENCE_PYTHON`.
+## Quick Verification
+
+### 1. Scientific Research Retrieval
+Uses the Python 3.9+ standard library (`pymatgen` optional for `--verify-cif`):
+
+```bash
+python scientific-research-retrieval/scripts/discover.py preflight
+python -m unittest discover -s scientific-research-retrieval/tests -v
+```
+
+### 2. Materials & PXRD Analysis
+Requires `numpy`, `scipy`, `pymatgen`, and `matplotlib` (optional external engines: `GSAS-II`, `FullProf`, `TREOR90`):
+
+```bash
+python materials-pxrd-analysis/scripts/check_environment.py
+python materials-pxrd-analysis/examples/generate_examples.py
+pytest -c materials-pxrd-analysis/pytest.ini materials-pxrd-analysis/tests
+```
+
+### 3. Scientific Writing & Visualization
+```bash
+python scientific-writing-visualization/scripts/toolkit_cli.py status
+```
 
 ## License
 
-MIT License. See [LICENSE](./LICENSE).
+MIT License. See [`LICENSE`](./LICENSE).
